@@ -2,41 +2,452 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Soon</title>
-  <meta name="description" content="A countdown app about enjoying the wait, not just measuring it.">
-  <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Soon – Countdowns worth the wait</title>
+  <meta name="description" content="A countdown app about enjoying the wait. Every countdown gets its own living scene that moves toward the big day: 22 journeys, surprises behind every day, counting down together, and widgets. Free for iPhone.">
+  <link rel="canonical" href="https://mark22d-kaijunumber8.github.io/soon/">
+  <meta name="apple-itunes-app" content="app-id=6836555453">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b10">
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Soon">
+  <meta property="og:title" content="Soon – Countdowns worth the wait">
+  <meta property="og:description" content="Every countdown gets its own living scene that moves toward the big day. Free for iPhone.">
+  <meta property="og:url" content="https://mark22d-kaijunumber8.github.io/soon/">
+  <meta property="og:image" content="https://mark22d-kaijunumber8.github.io/soon/assets/img/icon-256.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/phones/flight-480.webp 480w, assets/img/phones/flight-960.webp 960w" imagesizes="(max-width: 899px) 64vw, 320px" fetchpriority="high">
+  <link rel="stylesheet" href="assets/soon.css">
+  <script defer src="assets/soon.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Soon – Big Day Countdown",
+    "description": "A countdown app about enjoying the wait: a living scene for every countdown, 22 journeys, surprises behind every day, counting down together through iCloud, widgets and a live final-day timer.",
+    "operatingSystem": "iOS 17.0 or later",
+    "applicationCategory": "LifestyleApplication",
+    "url": "https://mark22d-kaijunumber8.github.io/soon/",
+    "downloadUrl": "https://apps.apple.com/app/soon-big-day-countdown/id6836555453",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-  <main>
-    <nav>
-      <a href="./" aria-current="page">Soon</a>
-      <a href="support.html">Support</a>
-      <a href="privacy.html">Privacy</a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Icons, drawn once and used by reference -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-sleep" viewBox="0 0 24 24"><path d="M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1Z"/><path d="M14.5 4h3.6l-3.6 4.2h3.6"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4.5 11V9.8a3.3 3.3 0 0 1 3.3-3.3h11.7"/><path d="m16.5 3.5 3 3-3 3"/><path d="M19.5 13v1.2a3.3 3.3 0 0 1-3.3 3.3H4.5"/><path d="m7.5 20.5-3-3 3-3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="9.3" cy="9.6" r="1.3"/><circle cx="14.6" cy="14" r="1.8"/><circle cx="14.4" cy="8.4" r=".7"/></symbol>
+    <symbol id="i-popcorn" viewBox="0 0 24 24"><path d="M6 10.5h12l-1.6 9.5H7.6Z"/><path d="M9.6 10.5 10.3 20M14.4 10.5 13.7 20"/><path d="M6.6 10.5a2.3 2.3 0 0 1 1.9-3.6 2.6 2.6 0 0 1 4.8-1.3 2.4 2.4 0 0 1 3.8 2.3 1.9 1.9 0 0 1 .3 2.6"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V5.8l10-2v11.7"/><circle cx="6.6" cy="17.6" r="2.4"/><circle cx="16.6" cy="15.6" r="2.4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3 2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.6s-7.6-4.6-7.6-10a4.2 4.2 0 0 1 7.6-2.5 4.2 4.2 0 0 1 7.6 2.5c0 5.4-7.6 10-7.6 10Z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.4 13.6a3.9 3.9 0 0 0 5.6 0l3-3a3.9 3.9 0 0 0-5.6-5.6l-1.1 1.1"/><path d="M13.6 10.4a3.9 3.9 0 0 0-5.6 0l-3 3a3.9 3.9 0 0 0 5.6 5.6l1.1-1.1"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.4 18.5a4.1 4.1 0 0 1-.6-8.2 5.6 5.6 0 0 1 10.8-1.2 4.7 4.7 0 0 1-.6 9.4Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 5 5.8v5.6c0 4.4 3 7.9 7 9.4 4-1.5 7-5 7-9.4V5.8Z"/><path d="m9 12 2.2 2.2L15.4 10"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="8.5" width="16" height="4" rx="1"/><path d="M5.5 12.5v7.5h13v-7.5M12 8.5V20"/><path d="M12 8.5S10.8 4 8.6 4a2.2 2.2 0 0 0 0 4.5M12 8.5S13.2 4 15.4 4a2.2 2.2 0 0 1 0 4.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.3 10.5V8a3.7 3.7 0 0 1 7.4 0v2.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.2 16.5V11a5.8 5.8 0 0 1 11.6 0v5.5l1.7 1.7H4.5Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="3.8" y="4.5" width="16.4" height="15" rx="3"/><path d="M7.5 9.5h9M7.5 14.5h9"/></symbol>
+    <symbol id="i-scene" viewBox="0 0 24 24"><rect x="3.8" y="5" width="16.4" height="14" rx="3"/><path d="m3.8 16.2 4.6-4.4 3.6 3.2 2.6-2.4 5.6 5.2"/><circle cx="15.6" cy="9.3" r="1.4"/></symbol>
+    <symbol id="i-path" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><path d="M8 12h1.6M12 12h1.6M16 12h1"/><path d="m17.6 8.6 3.4 3.4-3.4 3.4"/></symbol>
+    <symbol id="i-together" viewBox="0 0 24 24"><circle cx="5.6" cy="12" r="2.8"/><circle cx="18.4" cy="12" r="2.8"/><path d="M10.4 12h3.2"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.9 5.9A9.6 9.6 0 0 1 12 5.7c5.8 0 9.2 6.3 9.2 6.3a16 16 0 0 1-2.7 3.4M6.2 7.6A16 16 0 0 0 2.8 12s3.4 6.3 9.2 6.3a9 9 0 0 0 4.2-1"/><path d="m3.5 3.5 17 17"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 4.5v13.5M6.5 12.5 12 18l5.5-5.5"/></symbol>
+  </svg>
+
+  <header class="bar" id="bar">
+    <nav class="bar-in" aria-label="Soon">
+      <a class="bar-home" href="#top" aria-label="Soon, back to top">
+        <img src="assets/img/icon-256.png" alt="" width="28" height="28">
+        <span>Soon</span>
+      </a>
+      <a class="bar-link" href="#journeys">Journeys</a>
+      <a class="bar-link" href="#units">The wait</a>
+      <a class="bar-link" href="#together">Together</a>
+      <a class="bar-link" href="#widgets">Widgets</a>
+      <a class="bar-link" href="support.html">Support</a>
+      <a class="btn btn--small" href="https://apps.apple.com/app/soon-big-day-countdown/id6836555453">Get</a>
     </nav>
+  </header>
 
-    <img class="icon" src="icon.png" alt="The Soon app icon">
-    <h1>Soon</h1>
-    <p class="lede">A countdown app about enjoying the wait, not just measuring it.</p>
+  <main id="main">
 
-    <p>Every countdown gets a small living scene that moves closer to the big day as the time passes. A night flight glides toward the city lights, a sailboat crosses the sea to a lighthouse, a sky lantern rises to join the others. On the day itself, each one celebrates in its own way.</p>
+    <!-- Hero: the page counts down too -->
+    <section class="hero sky" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-words">
+          <p class="app-mark"><img src="assets/img/icon-256.png" alt="" width="52" height="52"><span>Soon</span></p>
 
-    <div class="card">
-      <h2>What's inside</h2>
-      <ul>
-        <li>16 journeys to choose from, each with its own celebration.</li>
-        <li>The wait in sleeps, weekends, full moons, movies or your own weekly ritual.</li>
-        <li>A time capsule that stays sealed until zero.</li>
-        <li>Surprises for future you, hidden behind the days ahead.</li>
-        <li>Widgets, and a live timer on the Lock Screen in the final 24 hours.</li>
-        <li>Memories afterwards, and yearly events that roll over on their own.</li>
-      </ul>
-    </div>
+          <div class="live" aria-live="off">
+            <p class="live-label" id="live-label">Until New Year</p>
+            <p class="live-days"><span class="num" id="live-days">27</span><span class="unit" id="live-unit">days</span></p>
+            <p class="live-clock" id="live-clock">14 : 18 : 33</p>
+            <p class="live-units" id="live-units">28 sleeps · 4 weekends · 1 full moon</p>
+          </div>
 
-    <p>Soon is free for iPhone. There's no account, no ads and no tracking, and everything you add stays on your phone.</p>
+          <h1 id="hero-title">Countdowns worth the wait.</h1>
+          <p class="lede">Every countdown gets its own little world, a living scene that moves a step closer to the big day as the time goes by.</p>
+          <div class="cta">
+            <a class="btn" href="https://apps.apple.com/app/soon-big-day-countdown/id6836555453">Get Soon</a>
+            <p class="cta-note">Free on the App Store, for iPhone and iPhone Duo with iOS 17 or later</p>
+          </div>
+        </div>
 
-    <footer>&copy; 2026 Lun Do</footer>
+        <div class="hero-phone">
+          <figure class="phone phone--hero">
+            <div class="screen">
+              <img src="assets/img/phones/flight-960.webp" srcset="assets/img/phones/flight-480.webp 480w, assets/img/phones/flight-960.webp 960w" sizes="(max-width: 899px) 64vw, 320px" width="480" height="1044" alt="Tokyo trip in Soon: a plane flies beneath the northern lights toward a lit-up city, with 26 days to go.">
+            </div>
+          </figure>
+          <p class="chip chip--a" aria-hidden="true"><svg><use href="#i-sleep"/></svg>27 sleeps</p>
+          <p class="chip chip--b" aria-hidden="true"><svg><use href="#i-repeat"/></svg>4 more Taco Tuesdays</p>
+          <p class="chip chip--c" aria-hidden="true">Tap the plane to give it a poke</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 22 journeys -->
+    <section class="sec" id="journeys" aria-labelledby="journeys-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow">22 journeys</p>
+            <h2 class="giant" id="journeys-title">From here<br>to the day.</h2>
+          </div>
+          <p class="sec-copy">Pick a journey for each countdown: a little trip from the start of the wait to the day itself. <strong>On the day, each one celebrates in its own way.</strong> Tap a scene and something in it reacts.</p>
+        </div>
+
+        <div class="gallery" id="gallery">
+          <div class="gallery-stage">
+            <figure class="phone phone--gallery">
+              <div class="screen">
+                <img id="gallery-img" src="assets/img/phones/lantern-960.webp" srcset="assets/img/phones/lantern-480.webp 480w, assets/img/phones/lantern-960.webp 960w" sizes="(max-width: 899px) 60vw, 300px" width="480" height="1044" loading="lazy" alt="The Lantern journey.">
+              </div>
+            </figure>
+            <div class="gallery-caption" aria-live="polite">
+              <p class="gallery-name" id="gallery-name">Lantern</p>
+              <p class="gallery-desc" id="gallery-desc">Two people in a rowboat let a sky lantern go, and it drifts up to join the lanterns over the town. On the day the whole town lets its lanterns go to circle it.</p>
+            </div>
+          </div>
+
+          <div class="tiles" role="list" aria-label="Journeys">
+            <button class="tile" role="listitem" data-style="flight" data-name="Flight" data-desc="A night flight beneath the northern lights, climbing away, cruising high and gliding down toward the lights of where you're going. On the day it lands at dawn."><img src="assets/img/scenes/flight.webp" alt="" loading="lazy" width="560" height="536"><span>Flight</span></button>
+            <button class="tile is-on" role="listitem" data-style="lantern" data-name="Lantern" data-desc="Two people in a rowboat let a sky lantern go, and it drifts up to join the lanterns over the town. On the day the whole town lets its lanterns go to circle it."><img src="assets/img/scenes/lantern.webp" alt="" loading="lazy" width="560" height="536"><span>Lantern</span></button>
+            <button class="tile" role="listitem" data-style="caravan" data-name="Caravan" data-new data-desc="Two camels and their guide with a lantern cross moonlit dunes under the Milky Way, toward an oasis with palms, a pool and a glowing tent. On the day the camels rest, lanterns light up among the palms and meteors streak across the sky."><img src="assets/img/scenes/caravan.webp" alt="" loading="lazy" width="560" height="536"><span>Caravan</span></button>
+            <button class="tile" role="listitem" data-style="whale" data-name="Whale" data-desc="A whale rises from the deep toward the moonlit surface, past jellyfish and glowing plankton. On the day it breaches, blows and dives, again and again."><img src="assets/img/scenes/whale.webp" alt="" loading="lazy" width="560" height="536"><span>Whale</span></button>
+            <button class="tile" role="listitem" data-style="gondola" data-name="Gondola" data-new data-desc="A cable car climbs a snowy mountain on a moonlit night, from the village in the valley to a lodge on the shoulder. On the day it docks and a line of skiers with torches winds down the slope."><img src="assets/img/scenes/gondola.webp" alt="" loading="lazy" width="560" height="536"><span>Gondola</span></button>
+            <button class="tile" role="listitem" data-style="rocket" data-name="Rocket" data-desc="A rocket arcs out from the Earth to the Moon, past satellites and meteors. On the day it touches down and plants a flag."><img src="assets/img/scenes/rocket.webp" alt="" loading="lazy" width="560" height="536"><span>Rocket</span></button>
+            <button class="tile" role="listitem" data-style="reunion" data-name="Reunion" data-new data-desc="Two people walk toward each other over a stone footbridge at dusk, the lamps along it coming on as each one passes. On the day they meet at the top of the arch and candle lanterns float down the river."><img src="assets/img/scenes/reunion.webp" alt="" loading="lazy" width="560" height="536"><span>Reunion</span></button>
+            <button class="tile" role="listitem" data-style="balloon" data-name="Balloon" data-desc="A hot air balloon rides the evening breeze toward a town whose windows light up as it nears. On the day it lands in the meadow to fireworks."><img src="assets/img/scenes/balloon.webp" alt="" loading="lazy" width="560" height="536"><span>Balloon</span></button>
+            <button class="tile" role="listitem" data-style="campfire" data-name="Campfire" data-new data-desc="A campfire crackles by a mountain lake as the sun climbs a little higher each day, warming the dawn and lighting the snow on the peaks. On the day it clears the peaks and the valley turns gold."><img src="assets/img/scenes/campfire.webp" alt="" loading="lazy" width="560" height="536"><span>Campfire</span></button>
+            <button class="tile" role="listitem" data-style="voyage" data-name="Voyage" data-desc="A sailboat crosses the moonlit sea toward the lighthouse, growing as it nears. On the day it's moored at the pier."><img src="assets/img/scenes/voyage.webp" alt="" loading="lazy" width="560" height="536"><span>Voyage</span></button>
+            <button class="tile" role="listitem" data-style="stork" data-name="Stork" data-new data-desc="A stork flies through a moonlit night with a bundle in its beak, from its nest on an old tower, across the full moon, to a cottage with one lit window. On the day the bundle is on the doorstep and the door is open."><img src="assets/img/scenes/stork.webp" alt="" loading="lazy" width="560" height="536"><span>Stork</span></button>
+            <button class="tile" role="listitem" data-style="orbit" data-name="Orbit" data-desc="A ringed planet makes one lap around its sun, past glittering asteroids and the odd comet. On the day the lap closes and the sun flares."><img src="assets/img/scenes/orbit.webp" alt="" loading="lazy" width="560" height="536"><span>Orbit</span></button>
+            <button class="tile" role="listitem" data-style="roadTrip" data-name="Road trip" data-new data-desc="A campervan drives the coast road at dusk toward a seaside town, the street lamps coming on behind it as it passes. On the day it pulls up by the beach and the Ferris wheel lights up."><img src="assets/img/scenes/roadTrip.webp" alt="" loading="lazy" width="560" height="536"><span>Road trip</span></button>
+            <button class="tile" role="listitem" data-style="train" data-name="Train" data-desc="A night train winds toward your station, lighting a lamp each week it passes."><img src="assets/img/scenes/train.webp" alt="" loading="lazy" width="560" height="536"><span>Train</span></button>
+            <button class="tile" role="listitem" data-style="lilyPad" data-name="Lily pads" data-desc="A frog hops across a moonlit pond, pad by pad, toward a lotus bud, each pad blossoming behind it while koi glide below. On the day the lotus opens and fireflies rise."><img src="assets/img/scenes/lilyPad.webp" alt="" loading="lazy" width="560" height="536"><span>Lily pads</span></button>
+            <button class="tile" role="listitem" data-style="kitchen" data-name="Midnight kitchen" data-desc="A mouse sneaks across the kitchen at night toward a cake, past the sleeping cat, leaving floury paw prints. On the day the candles light and the cat wakes to watch."><img src="assets/img/scenes/kitchen.webp" alt="" loading="lazy" width="560" height="536"><span>Midnight kitchen</span></button>
+            <button class="tile" role="listitem" data-style="mine" data-name="Crystal mine" data-desc="A mine cart rolls down through a cavern toward a hidden geode, lighting the lamps along the track as it passes. On the day it rolls in and every crystal in the cave lights up."><img src="assets/img/scenes/mine.webp" alt="" loading="lazy" width="560" height="536"><span>Crystal mine</span></button>
+            <button class="tile" role="listitem" data-style="summit" data-name="Summit" data-desc="A swarm of glowworms flies up the switchbacks a little each day as dawn builds. On the day, a pennant goes up at the top and they circle it."><img src="assets/img/scenes/summit.webp" alt="" loading="lazy" width="560" height="536"><span>Summit</span></button>
+            <button class="tile" role="listitem" data-style="moon" data-name="Moon" data-desc="The moon rises from behind the hills over a still lake, waxing as it goes. On the day it's full, with a halo."><img src="assets/img/scenes/moon.webp" alt="" loading="lazy" width="560" height="536"><span>Moon</span></button>
+            <button class="tile" role="listitem" data-style="snail" data-name="Snail" data-desc="After the rain, a snail inches along a leaf toward a strawberry, a little further each day. On the day it takes a bite."><img src="assets/img/scenes/snail.webp" alt="" loading="lazy" width="560" height="536"><span>Snail</span></button>
+            <button class="tile" role="listitem" data-style="paperBoat" data-name="Paper boat" data-desc="A paper boat floats down a forest stream toward a lantern-lit pond. On the day it rests by the jetty."><img src="assets/img/scenes/paperBoat.webp" alt="" loading="lazy" width="560" height="536"><span>Paper boat</span></button>
+            <button class="tile" role="listitem" data-style="turtle" data-name="Turtle" data-desc="A hatchling crosses the moonlit beach toward the sea, leaving tracks in the sand. On the day it swims off."><img src="assets/img/scenes/turtle.webp" alt="" loading="lazy" width="560" height="536"><span>Turtle</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Time in units that mean something -->
+    <section class="sec sec--panel" id="units" aria-labelledby="units-title">
+      <div class="panel panel--cream">
+        <div class="units-grid">
+          <div class="reveal">
+            <p class="eyebrow eyebrow--deep">The wait, in units that mean something</p>
+            <h2 class="giant giant--ink" id="units-title"><span id="units-big">29</span> <span class="giant-soft" id="units-big-label">sleeps.</span></h2>
+            <p class="sec-copy sec-copy--ink">A plain number of days doesn't make the wait feel like much. Soon shows it in <strong>sleeps, weekends, full moons, back-to-back movies, songs or heartbeats</strong>, or in your own weekly ritual, like “4 more Taco Tuesdays”.</p>
+            <p class="try-note">Try it with something you're looking forward to.</p>
+          </div>
+
+          <form class="units-card reveal" id="units-form" aria-label="Try the wait in other units">
+            <div class="field">
+              <label for="u-title">What are you waiting for?</label>
+              <input id="u-title" name="title" type="text" value="Summer holidays" maxlength="40" autocomplete="off">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="u-date">When is it?</label>
+                <input id="u-date" name="date" type="date">
+              </div>
+              <div class="field">
+                <label for="u-ritual">A weekly ritual</label>
+                <select id="u-ritual" name="ritual">
+                  <option value="3|Taco Tuesday" selected>Taco Tuesday</option>
+                  <option value="6|Pizza Friday">Pizza Friday</option>
+                  <option value="7|Movie night">Movie night (Saturday)</option>
+                  <option value="1|Sunday roast">Sunday roast</option>
+                  <option value="">None</option>
+                </select>
+              </div>
+            </div>
+            <div class="readout" aria-live="polite">
+              <p class="readout-head"><span id="u-name">Summer holidays</span> <span id="u-days">is 28 days away</span></p>
+              <ul class="readings" id="u-readings">
+                <li><svg><use href="#i-sleep"/></svg><b>29</b> sleeps</li>
+                <li><svg><use href="#i-repeat"/></svg><b>4</b> more Taco Tuesdays</li>
+                <li><svg><use href="#i-sun"/></svg><b>4</b> weekends</li>
+                <li><svg><use href="#i-moon"/></svg><b>1</b> full moon</li>
+                <li><svg><use href="#i-popcorn"/></svg><b>≈ 340</b> movies back-to-back</li>
+                <li><svg><use href="#i-music"/></svg><b>≈ 11,650</b> songs on shuffle</li>
+                <li><svg><use href="#i-clock"/></svg><b>680</b> hours</li>
+                <li><svg><use href="#i-heart"/></svg><b>≈ 2.9M</b> heartbeats</li>
+              </ul>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Count down together -->
+    <section class="sec" id="together" aria-labelledby="together-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow"><span class="new">New</span> Count down together</p>
+            <h2 class="giant" id="together-title">Better<br>together.</h2>
+          </div>
+          <p class="sec-copy">Invite friends or family to a countdown with a link, and <strong>you'll all watch the same scene move toward the day</strong>, wherever you are. Shared countdowns go through your own iCloud, so there's still no account to make.</p>
+        </div>
+
+        <div class="together-grid">
+          <ol class="steps">
+            <li class="step reveal">
+              <span class="step-n">1</span>
+              <h3>Send a link</h3>
+              <p>Open a countdown, tap the person icon and choose Create invite link. Send it in Messages, or anywhere you like.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step-n">2</span>
+              <h3>They join</h3>
+              <p>Your friend taps the link, sees the scene, adds their name and joins. Now it's on both phones, counting together.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step-n">3</span>
+              <h3>Hide surprises for each other</h3>
+              <p>Tuck a note or a photo behind any day of the wait. The others find it when that day comes.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step-n">4</span>
+              <h3>The last ten seconds</h3>
+              <p>Count down the final seconds together, celebrate in the same second, and send cheers.</p>
+            </li>
+          </ol>
+
+          <div class="together-phone reveal">
+            <figure class="phone phone--together">
+              <div class="screen">
+                <img src="assets/img/phones/invite-960.webp" srcset="assets/img/phones/invite-480.webp 480w, assets/img/phones/invite-960.webp 960w" sizes="(max-width: 899px) 64vw, 300px" width="480" height="1044" loading="lazy" alt="An invite in Soon: Sam invited you to count down together to Tokyo trip, 28 days away. Enter your name and tap Join countdown.">
+              </div>
+            </figure>
+            <p class="bubble bubble--in" aria-hidden="true">Count down to Tokyo with me? ✈️</p>
+            <p class="bubble bubble--out" aria-hidden="true">I'm in! 🙌</p>
+          </div>
+        </div>
+
+        <div class="trio">
+          <div class="mini reveal">
+            <svg class="mini-icon"><use href="#i-cloud"/></svg>
+            <h3>Through your own iCloud</h3>
+            <p>A shared countdown is kept in the iCloud of whoever started it and shared only with the people who join. We can't see any of it.</p>
+          </div>
+          <div class="mini mini--ten reveal" id="ten">
+            <p class="ten-label">Tokyo trip</p>
+            <p class="ten-num" id="ten-num" aria-hidden="true">10</p>
+            <p class="ten-cheers" id="ten-cheers" aria-hidden="true"></p>
+            <p class="sr-only">The last ten seconds, counted down together on every phone.</p>
+          </div>
+          <div class="mini reveal">
+            <svg class="mini-icon"><use href="#i-shield"/></svg>
+            <h3>Only the people you invite</h3>
+            <p>Nothing is public. Report or hide anything hurtful, take someone out, or stop sharing whenever you like.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Surprises and the time capsule -->
+    <section class="sec sec--panel" id="surprises" aria-labelledby="surprises-title">
+      <div class="panel panel--cream panel--split">
+        <div class="split-words reveal">
+          <p class="eyebrow eyebrow--deep">Surprises behind every day</p>
+          <h2 class="giant giant--ink" id="surprises-title">Something<br>to open.</h2>
+          <p class="sec-copy sec-copy--ink">Hide a note or a photo behind any day of the wait, <strong>for future you or for the friends you're counting down with</strong>, and find it when that day comes.</p>
+          <ul class="ticks">
+            <li><svg><use href="#i-gift"/></svg><span><b>Daily surprises.</b> Tap a day to hide one. It stays wrapped until then.</span></li>
+            <li><svg><use href="#i-lock"/></svg><span><b>A time capsule.</b> Write to your future self or record a voice memo. It stays sealed until zero.</span></li>
+            <li><svg><use href="#i-sleep"/></svg><span><b>The wait at a glance.</b> Swipe through sleeps, weekends and full moons.</span></li>
+          </ul>
+        </div>
+        <div class="split-phone reveal">
+          <figure class="phone phone--panel">
+            <div class="screen">
+              <img src="assets/img/phones/details-960.webp" srcset="assets/img/phones/details-480.webp 480w, assets/img/phones/details-960.webp 960w" sizes="(max-width: 899px) 64vw, 300px" width="480" height="1044" loading="lazy" alt="Below a countdown's scene: 29 sleeps, a row of days with Hide one buttons for daily surprises, and Time capsule sealed, opens in 28 days.">
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- The day itself -->
+    <section class="sec sec--day" id="day" aria-labelledby="day-title">
+      <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+      <div class="wrap day-grid">
+        <div class="day-phone reveal">
+          <figure class="phone phone--day">
+            <div class="screen">
+              <img src="assets/img/phones/celebration-960.webp" srcset="assets/img/phones/celebration-480.webp 480w, assets/img/phones/celebration-960.webp 960w" sizes="(max-width: 899px) 64vw, 300px" width="480" height="1044" loading="lazy" alt="Concert night on the day: confetti falls, the sky lanterns circle over the town, and the words It's here.">
+            </div>
+          </figure>
+        </div>
+        <div class="day-words reveal">
+          <p class="eyebrow">The day itself</p>
+          <h2 class="giant giant--glow" id="day-title">It's here.</h2>
+          <p class="sec-copy">Confetti and a celebration that fits the occasion: “Time to go” for a trip, “You made it” for a graduation. The plane lands at dawn, the whale breaches, the lotus opens.</p>
+          <ul class="ticks ticks--dark">
+            <li><svg><use href="#i-bell"/></svg><span><b>Reminders</b> the evening before, and at the moment itself.</span></li>
+            <li><svg><use href="#i-clock"/></svg><span><b>A live timer</b> on your Lock Screen and in the Dynamic Island for the final 24 hours.</span></li>
+          </ul>
+          <button class="btn btn--ghost" type="button" id="again">Celebrate again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Widgets -->
+    <section class="sec sec--panel" id="widgets" aria-labelledby="widgets-title">
+      <div class="panel panel--dusk">
+        <div class="widgets-head reveal">
+          <p class="eyebrow eyebrow--deep">Home Screen and Lock Screen</p>
+          <h2 class="giant giant--ink" id="widgets-title">Always in view.</h2>
+        </div>
+        <div class="widgets-grid">
+          <figure class="phone phone--widget reveal">
+            <div class="screen">
+              <img src="assets/img/phones/home-960.webp" srcset="assets/img/phones/home-480.webp 480w, assets/img/phones/home-960.webp 960w" sizes="(max-width: 899px) 46vw, 280px" width="480" height="1044" loading="lazy" alt="A Home Screen with two Soon widgets: Concert night's sky lanterns with 2 days to go, and Up next listing Concert night, Mom's birthday and New Year.">
+            </div>
+          </figure>
+          <ul class="widget-list reveal">
+            <li><svg><use href="#i-list"/></svg><span><b>Up next</b> <span class="new new--ink">New</span><br>Your next few countdowns in one widget.</span></li>
+            <li><svg><use href="#i-scene"/></svg><span><b>Countdown</b><br>The scene and the days left, in every size.</span></li>
+            <li><svg><use href="#i-path"/></svg><span><b>On the way</b><br>Your traveler makes its way to the day, now in a round size too.</span></li>
+            <li><svg><use href="#i-together"/></svg><span><b>Closer together</b><br>Two of you, drawing closer each day.</span></li>
+            <li><svg><use href="#i-gift"/></svg><span><b>A little gift</b> <span class="new new--ink">New</span><br>Widgets show one when a surprise is ready to open.</span></li>
+          </ul>
+          <figure class="phone phone--widget reveal">
+            <div class="screen">
+              <img src="assets/img/phones/lock-960.webp" srcset="assets/img/phones/lock-480.webp 480w, assets/img/phones/lock-960.webp 960w" sizes="(max-width: 899px) 46vw, 280px" width="480" height="1044" loading="lazy" alt="A Lock Screen with two Soon widgets: Tokyo trip's plane on its way, 28 days, and Mom's birthday drawing two people closer, 18 days.">
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- iPhone Duo -->
+    <section class="sec" id="duo" aria-labelledby="duo-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow">Made for iPhone Duo</p>
+            <h2 class="giant" id="duo-title">Open it up.</h2>
+          </div>
+          <p class="sec-copy">Unfold iPhone Duo and a countdown fills the whole screen: its scene on one side, the days on the other. And when the day comes, <strong>the whole celebration plays out big</strong>. Fold it shut and Soon carries on, right where you were.</p>
+        </div>
+        <figure class="duo reveal">
+          <div class="screen">
+            <video class="duo-day" muted playsinline preload="none" poster="assets/img/duo-day-end.webp" width="1440" height="1012" aria-label="Japan, on the day, open on iPhone Duo's inner screen: confetti falls as the two in the boat let their lantern go. It sails up over the lakeside town to the far side of the sky, a ring of light spreads out from it, and the town's lanterns rise to join it. Beside it: Time to go.">
+              <source src="assets/video/duo-day-960.mp4" type="video/mp4" media="(max-width: 899px)">
+              <source src="assets/video/duo-day-1440.mp4" type="video/mp4">
+            </video>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Memories -->
+    <section class="sec sec--panel" id="memories" aria-labelledby="memories-title">
+      <div class="panel panel--cream panel--split panel--memories">
+        <div class="split-words reveal">
+          <p class="eyebrow eyebrow--deep">Afterwards</p>
+          <h2 class="giant giant--ink" id="memories-title">Keep the<br>memory.</h2>
+          <p class="sec-copy sec-copy--ink">Once the day has passed, a countdown becomes a keepsake in Memories, <strong>with a line from your memory note</strong> and your photos, and an “on this day” reminder in the years after. Birthdays and anniversaries roll over to next year on their own.</p>
+        </div>
+        <div class="memory-cards reveal" aria-hidden="true">
+          <img class="memory memory--back" src="assets/img/memory-concert.webp" alt="" width="598" height="275" loading="lazy">
+          <img class="memory memory--front" src="assets/img/memory-graduation.webp" alt="" width="598" height="275" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="sec" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Private by design</p>
+          <h2 class="giant" id="privacy-title">Yours alone.</h2>
+        </div>
+        <div class="trio trio--privacy">
+          <div class="mini reveal">
+            <svg class="mini-icon"><use href="#i-person"/></svg>
+            <h3>No account</h3>
+            <p>Open it and start counting. There's nothing to sign up for.</p>
+          </div>
+          <div class="mini reveal">
+            <svg class="mini-icon"><use href="#i-eye-off"/></svg>
+            <h3>No ads, no tracking</h3>
+            <p>Soon collects nothing about you. No analytics, no advertising.</p>
+          </div>
+          <div class="mini reveal">
+            <svg class="mini-icon"><use href="#i-lock"/></svg>
+            <h3>On your iPhone</h3>
+            <p>Your countdowns stay on your phone, and the ones you share go through your own iCloud. <a href="privacy.html">Privacy policy</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The last call -->
+    <section class="sec sec--last sky" id="get" aria-labelledby="get-title">
+      <div class="lanterns" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wrap last-in reveal">
+        <img class="last-icon" src="assets/img/icon-256.png" alt="" width="104" height="104">
+        <h2 class="giant" id="get-title">See you soon.</h2>
+        <p class="sec-copy">Something to look forward to? Give it a scene.</p>
+        <div class="cta cta--center">
+          <a class="btn" href="https://apps.apple.com/app/soon-big-day-countdown/id6836555453">Get Soon</a>
+          <p class="cta-note">Free on the App Store. No ads, no account.</p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p class="foot-mark"><img src="assets/img/icon-256.png" alt="" width="22" height="22"> Soon</p>
+      <nav class="foot-links" aria-label="More">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://apps.apple.com/app/soon-big-day-countdown/id6836555453">App Store</a>
+      </nav>
+      <p class="foot-copy">&copy; 2026 Lun Do</p>
+    </div>
+  </footer>
 </body>
 </html>
