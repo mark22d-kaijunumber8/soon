@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Soonbound – Countdowns worth the wait</title>
-  <meta name="description" content="A countdown app about enjoying the wait. Every countdown gets its own living scene that moves toward the big day: 22 journeys, surprises behind every day, counting down together, and widgets. Free for iPhone.">
+  <meta name="description" content="A countdown app about enjoying the wait. Every countdown gets its own living scene that moves toward the big day: painted journeys to collect, surprises behind every day, counting down together, and widgets. Free for iPhone.">
   <link rel="canonical" href="https://mark22d-kaijunumber8.github.io/soon/">
   <meta name="apple-itunes-app" content="app-id=6836555453">
   <meta name="color-scheme" content="dark">
@@ -18,15 +18,15 @@
   <meta property="og:url" content="https://mark22d-kaijunumber8.github.io/soon/">
   <meta property="og:image" content="https://mark22d-kaijunumber8.github.io/soon/assets/img/icon-256.png">
   <meta name="twitter:card" content="summary">
-  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/phones/flight-480.webp 480w, assets/img/phones/flight-960.webp 960w" imagesizes="(max-width: 899px) 64vw, 320px" fetchpriority="high">
-  <link rel="stylesheet" href="assets/soon.css">
-  <script defer src="assets/soon.js"></script>
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/phones/hero-lantern-480.webp 480w, assets/img/phones/hero-lantern-960.webp 960w" imagesizes="(max-width: 899px) 64vw, 320px" fetchpriority="high">
+  <link rel="stylesheet" href="assets/soon.css?v=1.3">
+  <script defer src="assets/soon.js?v=1.3"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Soonbound: Big Day Countdown",
-    "description": "A countdown app about enjoying the wait: a living scene for every countdown, 22 journeys, surprises behind every day, counting down together through iCloud, widgets and a live final-day timer.",
+    "description": "A countdown app about enjoying the wait: a living scene for every countdown, painted journeys to collect, surprises behind every day, counting down together through iCloud, widgets and a live final-day timer.",
     "operatingSystem": "iOS 17.0 or later",
     "applicationCategory": "LifestyleApplication",
     "url": "https://mark22d-kaijunumber8.github.io/soon/",
@@ -105,63 +105,53 @@
         <div class="hero-phone">
           <figure class="phone phone--hero">
             <div class="screen">
-              <img src="assets/img/phones/flight-960.webp" srcset="assets/img/phones/flight-480.webp 480w, assets/img/phones/flight-960.webp 960w" sizes="(max-width: 899px) 64vw, 320px" width="480" height="1044" alt="Tokyo trip in Soonbound: a plane flies beneath the northern lights toward a lit-up city, with 26 days to go.">
+              <img src="assets/img/phones/hero-lantern-960.webp" srcset="assets/img/phones/hero-lantern-480.webp 480w, assets/img/phones/hero-lantern-960.webp 960w" sizes="(max-width: 899px) 64vw, 320px" width="480" height="1044" alt="Tokyo trip in Soonbound: a sky lantern drifts up from a rowboat to join the lanterns over a lakeside town, with 28 days to go.">
+              <!-- The app itself, recorded: ten seconds of the scene, on a loop. The picture above shows until it plays. -->
+              <video class="reel" muted loop playsinline preload="none" width="720" height="1564" aria-hidden="true" tabindex="-1">
+                <source src="assets/video/hero-lantern.mp4" type="video/mp4">
+              </video>
             </div>
           </figure>
-          <p class="chip chip--a" aria-hidden="true"><svg><use href="#i-sleep"/></svg>27 sleeps</p>
+          <p class="chip chip--a" aria-hidden="true"><svg><use href="#i-sleep"/></svg>29 sleeps</p>
           <p class="chip chip--b" aria-hidden="true"><svg><use href="#i-repeat"/></svg>4 more Taco Tuesdays</p>
-          <p class="chip chip--c" aria-hidden="true">Tap the plane to give it a poke</p>
+          <p class="chip chip--c" aria-hidden="true">Tap the lantern to give it a poke</p>
         </div>
       </div>
     </section>
 
-    <!-- 22 journeys -->
+    <!-- Painted journeys -->
     <section class="sec" id="journeys" aria-labelledby="journeys-title">
       <div class="wrap">
         <div class="sec-head reveal">
           <div>
-            <p class="eyebrow">22 journeys</p>
+            <p class="eyebrow">Painted journeys</p>
             <h2 class="giant" id="journeys-title">From here<br>to the day.</h2>
           </div>
-          <p class="sec-copy">Pick a journey for each countdown: a little trip from the start of the wait to the day itself. <strong>On the day, each one celebrates in its own way.</strong> Tap a scene and something in it reacts.</p>
+          <p class="sec-copy">Pick a journey for each countdown: a little trip from the start of the wait to the day itself, painted like a storybook film. <strong>On the day, each one celebrates in its own way.</strong> Five are yours from the start, and the rest open as you count down, with more being painted. Tap a scene and something in it reacts.</p>
         </div>
 
         <div class="gallery" id="gallery">
           <div class="gallery-stage">
             <figure class="phone phone--gallery">
               <div class="screen">
-                <img id="gallery-img" src="assets/img/phones/lantern-960.webp" srcset="assets/img/phones/lantern-480.webp 480w, assets/img/phones/lantern-960.webp 960w" sizes="(max-width: 899px) 60vw, 300px" width="480" height="1044" loading="lazy" alt="The Lantern journey.">
+                <img id="gallery-img" src="assets/img/phones/flight-960.webp" srcset="assets/img/phones/flight-480.webp 480w, assets/img/phones/flight-960.webp 960w" sizes="(max-width: 899px) 60vw, 300px" width="480" height="1044" loading="lazy" alt="The Flight journey.">
               </div>
             </figure>
             <div class="gallery-caption" aria-live="polite">
-              <p class="gallery-name" id="gallery-name">Lantern</p>
-              <p class="gallery-desc" id="gallery-desc">Two people in a rowboat let a sky lantern go, and it drifts up to join the lanterns over the town. On the day the whole town lets its lanterns go to circle it.</p>
+              <p class="gallery-name" id="gallery-name">Flight</p>
+              <p class="gallery-desc" id="gallery-desc">A night flight beneath the northern lights, climbing away, cruising high and gliding down toward the lights of where you're going. On the day it lands at dawn.</p>
             </div>
           </div>
 
           <div class="tiles" role="list" aria-label="Journeys">
-            <button class="tile" role="listitem" data-style="flight" data-name="Flight" data-desc="A night flight beneath the northern lights, climbing away, cruising high and gliding down toward the lights of where you're going. On the day it lands at dawn."><img src="assets/img/scenes/flight.webp" alt="" loading="lazy" width="560" height="536"><span>Flight</span></button>
-            <button class="tile is-on" role="listitem" data-style="lantern" data-name="Lantern" data-desc="Two people in a rowboat let a sky lantern go, and it drifts up to join the lanterns over the town. On the day the whole town lets its lanterns go to circle it."><img src="assets/img/scenes/lantern.webp" alt="" loading="lazy" width="560" height="536"><span>Lantern</span></button>
-            <button class="tile" role="listitem" data-style="caravan" data-name="Caravan" data-new data-desc="Two camels and their guide with a lantern cross moonlit dunes under the Milky Way, toward an oasis with palms, a pool and a glowing tent. On the day the camels rest, lanterns light up among the palms and meteors streak across the sky."><img src="assets/img/scenes/caravan.webp" alt="" loading="lazy" width="560" height="536"><span>Caravan</span></button>
-            <button class="tile" role="listitem" data-style="whale" data-name="Whale" data-desc="A whale rises from the deep toward the moonlit surface, past jellyfish and glowing plankton. On the day it breaches, blows and dives, again and again."><img src="assets/img/scenes/whale.webp" alt="" loading="lazy" width="560" height="536"><span>Whale</span></button>
-            <button class="tile" role="listitem" data-style="gondola" data-name="Gondola" data-new data-desc="A cable car climbs a snowy mountain on a moonlit night, from the village in the valley to a lodge on the shoulder. On the day it docks and a line of skiers with torches winds down the slope."><img src="assets/img/scenes/gondola.webp" alt="" loading="lazy" width="560" height="536"><span>Gondola</span></button>
-            <button class="tile" role="listitem" data-style="rocket" data-name="Rocket" data-desc="A rocket arcs out from the Earth to the Moon, past satellites and meteors. On the day it touches down and plants a flag."><img src="assets/img/scenes/rocket.webp" alt="" loading="lazy" width="560" height="536"><span>Rocket</span></button>
-            <button class="tile" role="listitem" data-style="reunion" data-name="Reunion" data-new data-desc="Two people walk toward each other over a stone footbridge at dusk, the lamps along it coming on as each one passes. On the day they meet at the top of the arch and candle lanterns float down the river."><img src="assets/img/scenes/reunion.webp" alt="" loading="lazy" width="560" height="536"><span>Reunion</span></button>
-            <button class="tile" role="listitem" data-style="balloon" data-name="Balloon" data-desc="A hot air balloon rides the evening breeze toward a town whose windows light up as it nears. On the day it lands in the meadow to fireworks."><img src="assets/img/scenes/balloon.webp" alt="" loading="lazy" width="560" height="536"><span>Balloon</span></button>
-            <button class="tile" role="listitem" data-style="campfire" data-name="Campfire" data-new data-desc="A campfire crackles by a mountain lake as the sun climbs a little higher each day, warming the dawn and lighting the snow on the peaks. On the day it clears the peaks and the valley turns gold."><img src="assets/img/scenes/campfire.webp" alt="" loading="lazy" width="560" height="536"><span>Campfire</span></button>
-            <button class="tile" role="listitem" data-style="voyage" data-name="Voyage" data-desc="A sailboat crosses the moonlit sea toward the lighthouse, growing as it nears. On the day it's moored at the pier."><img src="assets/img/scenes/voyage.webp" alt="" loading="lazy" width="560" height="536"><span>Voyage</span></button>
-            <button class="tile" role="listitem" data-style="stork" data-name="Stork" data-new data-desc="A stork flies through a moonlit night with a bundle in its beak, from its nest on an old tower, across the full moon, to a cottage with one lit window. On the day the bundle is on the doorstep and the door is open."><img src="assets/img/scenes/stork.webp" alt="" loading="lazy" width="560" height="536"><span>Stork</span></button>
-            <button class="tile" role="listitem" data-style="orbit" data-name="Orbit" data-desc="A ringed planet makes one lap around its sun, past glittering asteroids and the odd comet. On the day the lap closes and the sun flares."><img src="assets/img/scenes/orbit.webp" alt="" loading="lazy" width="560" height="536"><span>Orbit</span></button>
-            <button class="tile" role="listitem" data-style="roadTrip" data-name="Road trip" data-new data-desc="A campervan drives the coast road at dusk toward a seaside town, the street lamps coming on behind it as it passes. On the day it pulls up by the beach and the Ferris wheel lights up."><img src="assets/img/scenes/roadTrip.webp" alt="" loading="lazy" width="560" height="536"><span>Road trip</span></button>
+            <button class="tile is-on" role="listitem" data-style="flight" data-name="Flight" data-desc="A night flight beneath the northern lights, climbing away, cruising high and gliding down toward the lights of where you're going. On the day it lands at dawn."><img src="assets/img/scenes/flight.webp" alt="" loading="lazy" width="560" height="536"><span>Flight</span></button>
+            <button class="tile" role="listitem" data-style="lantern" data-name="Lantern" data-desc="Two people in a rowboat let a sky lantern go, and it drifts up to join the lanterns over the town. On the day the whole town lets its lanterns go to circle it."><img src="assets/img/scenes/lantern.webp" alt="" loading="lazy" width="560" height="536"><span>Lantern</span></button>
             <button class="tile" role="listitem" data-style="train" data-name="Train" data-desc="A night train winds toward your station, lighting a lamp each week it passes."><img src="assets/img/scenes/train.webp" alt="" loading="lazy" width="560" height="536"><span>Train</span></button>
-            <button class="tile" role="listitem" data-style="lilyPad" data-name="Lily pads" data-desc="A frog hops across a moonlit pond, pad by pad, toward a lotus bud, each pad blossoming behind it while koi glide below. On the day the lotus opens and fireflies rise."><img src="assets/img/scenes/lilyPad.webp" alt="" loading="lazy" width="560" height="536"><span>Lily pads</span></button>
-            <button class="tile" role="listitem" data-style="kitchen" data-name="Midnight kitchen" data-desc="A mouse sneaks across the kitchen at night toward a cake, past the sleeping cat, leaving floury paw prints. On the day the candles light and the cat wakes to watch."><img src="assets/img/scenes/kitchen.webp" alt="" loading="lazy" width="560" height="536"><span>Midnight kitchen</span></button>
-            <button class="tile" role="listitem" data-style="mine" data-name="Crystal mine" data-desc="A mine cart rolls down through a cavern toward a hidden geode, lighting the lamps along the track as it passes. On the day it rolls in and every crystal in the cave lights up."><img src="assets/img/scenes/mine.webp" alt="" loading="lazy" width="560" height="536"><span>Crystal mine</span></button>
+            <button class="tile" role="listitem" data-style="balloon" data-name="Balloon" data-desc="A hot air balloon rides the evening breeze toward a town whose windows light up as it nears. On the day it lands in the meadow to fireworks."><img src="assets/img/scenes/balloon.webp" alt="" loading="lazy" width="560" height="536"><span>Balloon</span></button>
             <button class="tile" role="listitem" data-style="summit" data-name="Summit" data-desc="A swarm of glowworms flies up the switchbacks a little each day as dawn builds. On the day, a pennant goes up at the top and they circle it."><img src="assets/img/scenes/summit.webp" alt="" loading="lazy" width="560" height="536"><span>Summit</span></button>
-            <button class="tile" role="listitem" data-style="moon" data-name="Moon" data-desc="The moon rises from behind the hills over a still lake, waxing as it goes. On the day it's full, with a halo."><img src="assets/img/scenes/moon.webp" alt="" loading="lazy" width="560" height="536"><span>Moon</span></button>
-            <button class="tile" role="listitem" data-style="snail" data-name="Snail" data-desc="After the rain, a snail inches along a leaf toward a strawberry, a little further each day. On the day it takes a bite."><img src="assets/img/scenes/snail.webp" alt="" loading="lazy" width="560" height="536"><span>Snail</span></button>
-            <button class="tile" role="listitem" data-style="paperBoat" data-name="Paper boat" data-desc="A paper boat floats down a forest stream toward a lantern-lit pond. On the day it rests by the jetty."><img src="assets/img/scenes/paperBoat.webp" alt="" loading="lazy" width="560" height="536"><span>Paper boat</span></button>
-            <button class="tile" role="listitem" data-style="turtle" data-name="Turtle" data-desc="A hatchling crosses the moonlit beach toward the sea, leaving tracks in the sand. On the day it swims off."><img src="assets/img/scenes/turtle.webp" alt="" loading="lazy" width="560" height="536"><span>Turtle</span></button>
+            <button class="tile" role="listitem" data-style="moon" data-name="Moon" data-earn="Make your own countdown" data-desc="The moon rises from behind the hills over a still lake, waxing as it goes. On the day it's full, with a halo. Yours when you make your own countdown."><img src="assets/img/scenes/moon.webp" alt="" loading="lazy" width="560" height="536"><span>Moon</span></button>
+            <button class="tile" role="listitem" data-style="snail" data-name="Snail" data-earn="Count a weekly ritual" data-desc="After the rain, a snail inches along a leaf toward a strawberry, a little further each day. On the day it takes a bite. Yours when you count a weekly ritual."><img src="assets/img/scenes/snail.webp" alt="" loading="lazy" width="560" height="536"><span>Snail</span></button>
+            <button class="tile" role="listitem" data-style="orbit" data-name="Orbit" data-earn="Make a countdown repeat every year" data-desc="A ringed planet makes one lap around its sun, past glittering asteroids and the odd comet. On the day the lap closes and the sun flares. Yours when you make a countdown repeat every year."><img src="assets/img/scenes/orbit.webp" alt="" loading="lazy" width="560" height="536"><span>Orbit</span></button>
           </div>
         </div>
       </div>
@@ -256,6 +246,10 @@
             <figure class="phone phone--together">
               <div class="screen">
                 <img src="assets/img/phones/invite-960.webp" srcset="assets/img/phones/invite-480.webp 480w, assets/img/phones/invite-960.webp 960w" sizes="(max-width: 899px) 64vw, 300px" width="480" height="1044" loading="lazy" alt="An invite in Soonbound: Sam invited you to count down together to Tokyo trip, 28 days away. Enter your name and tap Join countdown.">
+                <!-- The invite as the app shows it, recorded: the plane on its way and the clock ticking, on a loop. -->
+                <video class="reel" muted loop playsinline preload="none" width="720" height="1564" aria-hidden="true" tabindex="-1">
+                  <source src="assets/video/invite.mp4" type="video/mp4">
+                </video>
               </div>
             </figure>
             <p class="bubble bubble--in" aria-hidden="true">Count down to Tokyo with me? ✈️</p>
@@ -341,7 +335,7 @@
         <div class="widgets-grid">
           <figure class="phone phone--widget reveal">
             <div class="screen">
-              <img src="assets/img/phones/home-960.webp" srcset="assets/img/phones/home-480.webp 480w, assets/img/phones/home-960.webp 960w" sizes="(max-width: 899px) 46vw, 280px" width="480" height="1044" loading="lazy" alt="A Home Screen with two Soonbound widgets: Concert night's sky lanterns with 2 days to go, and Up next listing Concert night, Mom's birthday and New Year.">
+              <img src="assets/img/phones/home-960.webp" srcset="assets/img/phones/home-480.webp 480w, assets/img/phones/home-960.webp 960w" sizes="(max-width: 899px) 46vw, 280px" width="480" height="1044" loading="lazy" alt="A Home Screen with two Soonbound widgets: Up next listing Concert night, Mom's birthday and New Year, and Concert night's sky lanterns with 2 days to go.">
             </div>
           </figure>
           <ul class="widget-list reveal">

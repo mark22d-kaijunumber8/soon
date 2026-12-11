@@ -82,7 +82,7 @@
   // ---------- Journeys: pick one, and see it on the phone ----------
   const tiles = [...document.querySelectorAll(".tile")];
   const img = $("gallery-img");
-  // The hero already shows Flight, so the gallery opens on whichever tile is marked.
+  // The hero already shows Lantern, so the gallery opens on whichever tile is marked.
   let current = Math.max(0, tiles.findIndex((x) => x.classList.contains("is-on"))), touched = false;
   function show(i, fromUser) {
     if (fromUser) touched = true;
@@ -207,6 +207,23 @@
       tenVisible = e.isIntersecting;
       if (tenVisible && !timer) step();
     }, { threshold: 0.5 }).observe(ten);
+  }
+
+  // ---------- The app, playing ----------
+  // Recordings of the app inside the phones, each a short loop. One starts when its phone comes
+  // into view and stops when it leaves. The still picture underneath shows until it plays, and
+  // stays if motion is turned down or the browser won't play it.
+  if (!still) {
+    document.querySelectorAll("video.reel").forEach((v) => {
+      let visible = false;
+      const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
+      v.addEventListener("playing", () => v.classList.add("is-on"), { once: true });
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !document.hidden) play(); else v.pause();
+      }, { threshold: 0.2 }).observe(v);
+      document.addEventListener("visibilitychange", () => { if (document.hidden) v.pause(); else if (visible) play(); });
+    });
   }
 
   // ---------- iPhone Duo: the day, played out ----------
