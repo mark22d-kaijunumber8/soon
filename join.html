@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Count down together – Soonbound</title>
+<meta name="description" content="A friend invited you to count down together on Soonbound.">
+<!-- An invite is a private thing: keep it out of search results and out of the Referer
+     header of anything this page links to. -->
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0b10">
+<!--
+  Where every "count down together" invite from Soonbound lands:
+  https://lunapps.netlify.app/soon/join#s=TOKEN&n=NAME&t=TITLE
+
+  Why it exists. The app used to send the bare icloud.com/share link. Messages and WhatsApp hand
+  that to Soonbound, but Instagram opens links in its own browser, which passes them to no app,
+  so the friend got an Apple sign-in page. This is an ordinary page, which any browser opens, and
+  its button opens Soonbound through the app's own URL scheme (soonbound://), which in-app
+  browsers do pass on. Notch's join page works the same way.
+
+  The share token, the sender's first name and the countdown's title are in the FRAGMENT (after
+  #). A browser never sends the fragment to the server, so none of them reach Netlify's logs;
+  this script reads it and hands it to the app untouched. The app side is
+  Soon/Sharing/InviteLink.swift, which holds the format the two agree on.
+
+  Self-contained on purpose: no stylesheet or script from the main page, so a change there can't
+  break the one page an invite depends on.
+-->
+<style>
+  :root {
+    --night: #0b0b10; --night-2: #14141b; --line: rgba(255,255,255,.1);
+    --on-night: #f3eee6; --on-night-2: #a29ea8; --on-night-3: #78747e;
+    --ember: #ef9a5c; --ember-wash: rgba(239,154,92,.12);
+    --text: -apple-system, "SF Pro Text", system-ui, "Helvetica Neue", sans-serif;
+    --display: -apple-system, "SF Pro Display", system-ui, "Helvetica Neue", sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh; min-height: 100dvh; color: var(--on-night);
+    background: radial-gradient(90% 55% at 50% 0%, rgba(239,154,92,.16), transparent 70%), var(--night);
+    font: 17px/1.5 var(--text); -webkit-font-smoothing: antialiased;
+    display: flex; align-items: center; justify-content: center;
+    padding: max(28px, env(safe-area-inset-top)) 22px max(28px, env(safe-area-inset-bottom));
+  }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  .icon { width: 84px; height: 84px; border-radius: 19px; display: block; margin: 0 auto 26px;
+    box-shadow: 0 0 0 1px var(--line), 0 18px 40px -16px rgba(239,154,92,.45); }
+  h1 { font: 700 clamp(26px, 7vw, 32px)/1.14 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--ember); }
+  .lede { margin-top: 14px; color: var(--on-night-2); text-wrap: pretty; }
+  .go { display: block; margin-top: 30px; padding: 17px 22px; border-radius: 999px;
+    background: var(--on-night); color: var(--night); font: 600 17px/1.2 var(--text);
+    text-decoration: none; }
+  .go:active { opacity: .82; }
+  .get { display: block; margin-top: 12px; padding: 15px 22px; border-radius: 999px;
+    background: var(--night-2); color: var(--on-night); font: 600 16px/1.2 var(--text);
+    text-decoration: none; box-shadow: inset 0 0 0 1px var(--line); }
+  .get small { display: block; margin-top: 3px; font-weight: 400; font-size: 13px; color: var(--on-night-3); }
+  .help { margin-top: 26px; padding: 15px 17px; border-radius: 16px; background: var(--ember-wash);
+    color: var(--on-night-2); font-size: 14px; line-height: 1.5; text-align: left; }
+  .help b { color: var(--on-night); font-weight: 600; }
+  .fine { margin-top: 22px; font-size: 13px; color: var(--on-night-3); text-wrap: pretty; }
+  .fine a { color: inherit; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="assets/img/apple-touch-icon.png" width="84" height="84" alt="Soonbound">
+
+  <!-- Filled in by the script below. Without JS this is what reads, and the App Store button
+       still works. -->
+  <h1 id="title">You&rsquo;ve been invited to count down together</h1>
+  <p class="lede">Open it in Soonbound to join. You&rsquo;ll all share one countdown, hide
+  surprises behind its days, and at zero every phone celebrates at the same second.</p>
+
+  <a class="go" id="open" href="#" hidden>Open in Soonbound</a>
+  <a class="get" href="https://apps.apple.com/app/soon-big-day-countdown/id6836555453">
+    Get Soonbound on the App Store<small>Free. Then come back and tap Open in Soonbound.</small></a>
+
+  <!-- Only shown inside an app's own browser (Instagram, Facebook, TikTok…), the one place the
+       button may need a second try. -->
+  <p class="help" id="inapp" hidden><b>Nothing happens?</b> Tap <b>•••</b> at the top of this
+  screen, choose <b>Open in external browser</b>, then tap Open in Soonbound again.</p>
+
+  <p class="help" id="notphone" hidden><b>Open this on your iPhone.</b> Soonbound is an iPhone
+  app, so the invite needs to be opened on the iPhone you&rsquo;ll count down on.</p>
+
+  <p class="help" id="broken" hidden><b>This link looks incomplete.</b> Part of it may have been
+  cut off when it was sent. Ask them to send it again from the countdown in Soonbound.</p>
+
+  <p class="fine">Everyone in the countdown sees your name and what you add.
+  <a href="./">What is Soonbound?</a></p>
+</main>
+<script>
+(function () {
+  // The fragment is "s=TOKEN&n=NAME&t=TITLE", percent-encoded. Read it, check it, and pass it on
+  // unchanged: the app parses the same string (InviteLink.parse).
+  var raw = location.hash.replace(/^#/, '');
+  var params = new URLSearchParams(raw);
+  var token = params.get('s') || '';
+  var name = (params.get('n') || '').trim();
+  var countdown = (params.get('t') || '').trim();
+  var ok = /^[A-Za-z0-9_-]{8,128}$/.test(token);
+
+  // Same rules as InviteLink.safeName and safeTitle, so the page never shows what the app
+  // wouldn't write.
+  if (name.length > 40 || name.indexOf('@') >= 0 || (name.match(/\d/g) || []).length >= 3) name = '';
+  if (countdown.length > 60 || countdown.indexOf('@') >= 0) countdown = '';
+
+  var ua = navigator.userAgent || '';
+  var iPhone = /iPhone|iPod/.test(ua) || (/iPad|Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat|Twitter|LinkedInApp/i.test(ua);
+
+  if (!ok) {
+    document.getElementById('broken').hidden = false;
+    return;
+  }
+
+  // textContent throughout: a name or title is never HTML.
+  var title = document.getElementById('title');
+  if (name || countdown) {
+    title.textContent = '';
+    var who = name || 'A friend';
+    var em = document.createElement('em');
+    em.textContent = who;
+    title.appendChild(em);
+    title.appendChild(document.createTextNode(countdown
+      ? ' invited you to count down to ' + countdown
+      : ' invited you to count down together'));
+    document.title = who + (countdown ? ' invited you to count down to ' + countdown : ' invited you to count down together') + ' – Soonbound';
+  }
+
+  var open = document.getElementById('open');
+  open.href = 'soonbound://join#' + raw;
+  open.hidden = false;
+
+  if (inApp) document.getElementById('inapp').hidden = false;
+  if (!iPhone) document.getElementById('notphone').hidden = false;
+})();
+</script>
+</body>
+</html>
